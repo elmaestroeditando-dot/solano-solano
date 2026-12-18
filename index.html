@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Racimo · El banano del Ecuador, del cultivo al puerto</title>
+<meta name="description" content="Sitio informativo escolar sobre el banano del Ecuador: historia, provincias productoras (El Oro es clave), proceso de la plantación al puerto, importancia económica y social, y datos curiosos.">
+<meta name="theme-color" content="#123524">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bosque:#123524; --bosque-2:#0c2418; --carbon:#1d211e; --crema:#f4eedd; --arena:#e6dcc0; --arena-2:#d6c9a4;
+  --mostaza:#c9a22f; --mostaza-osc:#6b4f03; --texto:#26291f; --suave:#4a4f43; --blanco:#fffdf6;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif; --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --radio:6px; --max:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;font-family:var(--sans);font-size:1.0625rem;line-height:1.65;color:var(--texto);background:var(--crema);overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--bosque)}
+:focus-visible{outline:3px solid var(--mostaza);outline-offset:3px;border-radius:3px}
+.saltar{position:absolute;left:12px;top:-60px;background:var(--mostaza);color:var(--carbon);padding:.6rem 1rem;font-weight:700;z-index:200;border-radius:var(--radio);text-decoration:none}
+.saltar:focus{top:10px}
+.wrap{width:min(100% - 2.5rem,var(--max));margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);line-height:1.12;margin:0 0 .6em;font-weight:600;letter-spacing:-.01em}
+h2{font-size:clamp(1.9rem,5.5vw,3rem)}
+h3{font-size:1.35rem}
+p{margin:0 0 1em}
+.ojo{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--mostaza-osc);margin-bottom:.9rem;display:block}
+.oscuro .ojo{color:var(--mostaza)}
+
+/* header */
+header.top{position:fixed;inset:0 0 auto 0;z-index:100;background:rgba(12,36,24,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(201,162,47,.25)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+.marca{font-family:var(--serif);font-weight:700;font-size:1.35rem;color:var(--blanco);text-decoration:none;letter-spacing:.02em}
+.marca span{color:var(--mostaza)}
+#burger{background:none;border:1px solid rgba(244,238,221,.4);color:var(--blanco);width:46px;height:42px;border-radius:var(--radio);cursor:pointer;display:grid;place-content:center;gap:5px}
+#burger i{display:block;width:22px;height:2px;background:currentColor;transition:transform .25s,opacity .25s}
+#burger[aria-expanded="true"] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+#burger[aria-expanded="true"] i:nth-child(2){opacity:0}
+#burger[aria-expanded="true"] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.menu{position:absolute;left:0;right:0;top:60px;background:var(--bosque-2);display:none;padding:.5rem 1.25rem 1.25rem;border-bottom:3px solid var(--mostaza)}
+.menu.abierto{display:block}
+.menu a{display:block;color:var(--arena);text-decoration:none;padding:.85rem .25rem;border-bottom:1px solid rgba(244,238,221,.12);font-weight:600}
+.menu a.activo{color:var(--mostaza)}
+@media(min-width:860px){
+  #burger{display:none}
+  .menu{position:static;display:flex;gap:.25rem;background:none;padding:0;border:0}
+  .menu a{border:0;padding:.5rem .9rem;border-radius:var(--radio);font-size:.95rem}
+  .menu a:hover{color:var(--blanco)}
+  .menu a.activo{background:rgba(201,162,47,.16)}
+}
+
+/* hero */
+#inicio{position:relative;background:var(--bosque-2);color:var(--blanco)}
+.hero{position:relative;min-height:92svh;display:flex;align-items:flex-end;padding:7rem 0 3.5rem;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url("images/plantacion.jpg") center/cover}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,36,24,.55) 0%,rgba(12,36,24,.7) 45%,rgba(12,36,24,.96) 100%)}
+.hero h1{font-size:clamp(3.2rem,15vw,8rem);margin:0;color:var(--blanco);letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:var(--mostaza)}
+.lema{font-family:var(--serif);font-size:clamp(1.2rem,4vw,1.8rem);color:var(--arena);margin:.4rem 0 1.4rem;font-weight:500}
+.intro{max-width:62ch;color:#ece6d3}
+.btn{display:inline-block;background:var(--mostaza);color:var(--carbon);font-weight:700;text-decoration:none;padding:.85rem 1.4rem;border-radius:var(--radio);margin-top:.5rem;transition:transform .2s,background .2s}
+.btn:hover{background:#dbb43f;transform:translateY(-2px)}
+.btn.sec{background:transparent;color:var(--blanco);border:1px solid rgba(244,238,221,.55);margin-left:.5rem}
+.rapida{background:var(--bosque);color:var(--blanco);padding:3.5rem 0}
+.datos3{display:grid;gap:1.25rem;grid-template-columns:1fr;margin-bottom:2.5rem}
+.dato{border-top:3px solid var(--mostaza);padding-top:.9rem}
+.dato b{font-family:var(--serif);font-size:clamp(2.4rem,8vw,3.4rem);display:block;line-height:1;color:var(--mostaza)}
+.dato span{color:#e6dfc9;font-size:.98rem}
+.guia{background:rgba(255,253,246,.06);border:1px solid rgba(244,238,221,.18);border-radius:var(--radio);padding:1.4rem 1.4rem .6rem}
+.guia h3{font-size:1.15rem;color:var(--arena)}
+.guia ol{margin:0 0 1rem;padding-left:1.2rem}
+.guia li{margin-bottom:.5rem}
+@media(min-width:760px){.datos3{grid-template-columns:repeat(3,1fr);gap:2rem}}
+
+/* secciones */
+section.bloque{padding:4.5rem 0}
+section.bloque.crema{background:var(--crema)}
+section.bloque.arena{background:var(--arena)}
+section.bloque.oscuro{background:var(--carbon);color:#ece6d3}
+.oscuro h2,.oscuro h3{color:var(--blanco)}
+.lead{font-size:1.2rem;max-width:62ch;color:var(--suave)}
+.oscuro .lead{color:#d9d2bc}
+.cols{display:grid;gap:2rem}
+@media(min-width:900px){.cols{grid-template-columns:1fr 1fr;align-items:center;gap:3.5rem}.cols.inv>:first-child{order:2}}
+figure{margin:0}
+figure img{width:100%;border-radius:var(--radio);box-shadow:0 14px 32px -16px rgba(0,0,0,.5)}
+figcaption{font-size:.86rem;color:var(--suave);margin-top:.6rem;line-height:1.5}
+.oscuro figcaption{color:#c9c2ac}
+/* linea de tiempo */
+.linea{list-style:none;margin:2.5rem 0;padding:0 0 0 1.4rem;border-left:2px solid var(--mostaza-osc)}
+.linea li{position:relative;padding:0 0 1.8rem 1.2rem}
+.linea li::before{content:"";position:absolute;left:-1.95rem;top:.45rem;width:14px;height:14px;border-radius:50%;background:var(--crema);border:3px solid var(--mostaza-osc)}
+.linea .año{font-family:var(--serif);font-size:1.7rem;font-weight:700;color:var(--bosque);line-height:1}
+.linea p{margin:.3rem 0 0;max-width:60ch}
+@media(min-width:900px){
+  .linea{border-left:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem 2rem;position:relative}
+  .linea li{padding:1.4rem 0 0;border-top:2px solid var(--mostaza-osc)}
+  .linea li::before{left:0;top:-9px}
+}
+.cifras{display:grid;gap:1rem;grid-template-columns:repeat(2,1fr);margin:2.5rem 0}
+.cifra{background:var(--blanco);border-radius:var(--radio);padding:1.2rem;border-bottom:4px solid var(--mostaza)}
+.cifra b{font-family:var(--serif);font-size:clamp(1.7rem,6vw,2.4rem);color:var(--bosque);display:block;line-height:1.05}
+.cifra span{font-size:.9rem;color:var(--suave);line-height:1.4;display:block;margin-top:.35rem}
+@media(min-width:800px){.cifras{grid-template-columns:repeat(4,1fr)}}
+.nota{background:var(--arena);border-left:5px solid var(--mostaza-osc);padding:1rem 1.2rem;border-radius:0 var(--radio) var(--radio) 0;font-size:.95rem}
+.nota strong{color:var(--carbon)}
+
+/* grafico */
+.grafico{background:var(--bosque);border-radius:var(--radio);padding:1.4rem;color:var(--blanco);margin:2rem 0}
+.grafico h3{font-size:1.15rem;margin-bottom:1.2rem;color:var(--arena)}
+.barra{display:grid;grid-template-columns:92px 1fr;gap:.2rem .8rem;align-items:center;margin-bottom:.8rem;font-size:.92rem}
+.barra .pista{height:26px;background:rgba(244,238,221,.1);border-radius:3px;overflow:hidden;position:relative}
+.barra .rel{height:100%;width:0;background:#8fae8a;border-radius:3px;transition:width 1.3s cubic-bezier(.2,.7,.2,1);display:flex;align-items:center;justify-content:flex-end;padding-right:.5rem;font-weight:700;font-size:.8rem;color:var(--bosque-2);white-space:nowrap}
+.barra.oro .rel{background:var(--mostaza)}
+.barra.oro .n{color:var(--mostaza);font-weight:700}
+.grafico.vis .rel{width:var(--w)}
+.pie-graf{font-size:.8rem;color:#c9c2ac;margin:1rem 0 0}
+@media(min-width:700px){.barra{grid-template-columns:130px 1fr}}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+.tabla-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+th,td{text-align:left;padding:.65rem .7rem;border-bottom:1px solid var(--arena-2);vertical-align:top}
+th{background:var(--bosque);color:var(--blanco);font-weight:600;font-size:.85rem}
+tr.eo td{background:rgba(201,162,47,.2);font-weight:600}
+td.num,th.num{text-align:right;white-space:nowrap}
+/* pasos */
+.pasos{list-style:none;counter-reset:p;margin:2rem 0;padding:0;display:grid;gap:1rem;grid-template-columns:1fr}
+.pasos li{counter-increment:p;background:var(--blanco);border-radius:var(--radio);padding:1.2rem 1.2rem 1.2rem 4.2rem;position:relative;border:1px solid var(--arena-2)}
+.pasos li::before{content:counter(p);position:absolute;left:1rem;top:1rem;width:2.3rem;height:2.3rem;border-radius:50%;background:var(--bosque);color:var(--mostaza);font-family:var(--serif);font-weight:700;display:grid;place-items:center;font-size:1.1rem}
+.pasos h3{font-size:1.1rem;margin-bottom:.3rem}
+.pasos p{margin:0;font-size:.97rem;color:var(--suave)}
+@media(min-width:760px){.pasos{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1050px){.pasos{grid-template-columns:repeat(4,1fr)}.pasos li{padding:4.2rem 1.1rem 1.2rem}}
+.eloro{display:grid;gap:1.2rem;margin:2rem 0}
+.eloro div{border-left:4px solid var(--mostaza);padding-left:1rem}
+.eloro b{font-family:var(--serif);font-size:1.9rem;color:var(--bosque);display:block;line-height:1.1}
+@media(min-width:800px){.eloro{grid-template-columns:repeat(3,1fr)}}
+/* explora */
+.mapa{border-radius:var(--radio);overflow:hidden;border:3px solid var(--mostaza);background:var(--bosque)}
+.mapa iframe{display:block;width:100%;height:360px;border:0}
+.mapa-pie{font-size:.85rem;margin-top:.5rem;color:#c9c2ac}
+.mapa-pie a{color:var(--mostaza)}
+.curiosos{display:grid;gap:1rem;margin:2rem 0 3rem;grid-template-columns:1fr}
+.curioso{background:rgba(255,253,246,.06);border:1px solid rgba(244,238,221,.16);border-radius:var(--radio);padding:1.2rem}
+.curioso b{font-family:var(--serif);font-size:1.7rem;color:var(--mostaza);display:block;line-height:1.1;margin-bottom:.3rem}
+.curioso p{margin:0;font-size:.95rem;color:#e0d9c3}
+@media(min-width:760px){.curiosos{grid-template-columns:repeat(3,1fr)}}
+.quiz{background:var(--crema);color:var(--texto);border-radius:var(--radio);padding:1.4rem}
+.quiz h3{color:var(--bosque)}
+.q-prog{font-size:.85rem;font-weight:700;color:var(--mostaza-osc);letter-spacing:.1em;text-transform:uppercase}
+.q-preg{font-family:var(--serif);font-size:1.4rem;margin:.4rem 0 1rem;line-height:1.25}
+.q-op{display:block;width:100%;text-align:left;background:var(--blanco);border:2px solid var(--arena-2);border-radius:var(--radio);padding:.85rem 1rem;margin-bottom:.6rem;font:inherit;color:inherit;cursor:pointer;transition:border-color .2s,background .2s}
+.q-op:hover:not(:disabled){border-color:var(--bosque)}
+.q-op:disabled{cursor:default}
+.q-op.ok{background:#dcebd6;border-color:#1f6b3a}
+.q-op.mal{background:#f3d9d3;border-color:#9a2f1f}
+.q-fb{min-height:3em;font-size:.95rem;margin:.6rem 0}
+.q-fb.ok{color:#14532d}.q-fb.mal{color:#8a2415}
+.q-sig{background:var(--bosque);color:var(--blanco);border:0;font:inherit;font-weight:700;padding:.75rem 1.4rem;border-radius:var(--radio);cursor:pointer}
+.q-sig[hidden]{display:none}
+.q-fin b{font-family:var(--serif);font-size:3rem;color:var(--bosque)}
+/* fuentes */
+.fuentes ol{padding-left:1.2rem}
+.fuentes li{margin-bottom:.9rem}
+.aclara{background:var(--blanco);border:2px solid var(--mostaza-osc);border-radius:var(--radio);padding:1.4rem;margin:2rem 0}
+.aclara h3{color:var(--bosque)}
+.aclara li{margin-bottom:.7rem}
+.cred th{background:var(--carbon)}
+footer{background:var(--bosque-2);color:var(--arena);padding:2.5rem 0;text-align:center;font-size:.92rem}
+footer b{font-family:var(--serif);color:var(--blanco);font-size:1.1rem}
+/* animacion */
+.rev{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.rev.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rev{opacity:1;transform:none;transition:none}
+  .barra .rel{transition:none}
+  .btn,#burger i{transition:none}
+}
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="top">
+  <div class="wrap nav">
+    <a class="marca" href="#inicio" aria-label="Racimo, ir al inicio">Raci<span>mo</span></a>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><i></i><i></i><i></i></button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#historia">Historia</a>
+      <a href="#proceso">Provincias y proceso</a>
+      <a href="#explora">Explora</a>
+      <a href="#fuentes">Fuentes</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+<section id="inicio">
+  <div class="hero">
+    <div class="wrap">
+      <span class="ojo" style="color:var(--mostaza)">Ecuador · Sitio informativo escolar</span>
+      <h1>Raci<em>mo</em></h1>
+      <p class="lema">Del cultivo al puerto: la historia verde del Ecuador.</p>
+      <p class="intro">El banano es la fruta que más veces ha viajado desde un campo ecuatoriano hasta una mesa de otro continente. En este sitio recorremos cómo empezó su auge, qué provincias lo producen (y por qué El Oro es una pieza clave), cómo llega de la plantación al barco y qué significa para la economía y la gente del país.</p>
+      <a class="btn" href="#historia">Empezar el recorrido</a><a class="btn sec" href="#explora">Ir al cuestionario</a>
+    </div>
+  </div>
+  <div class="rapida oscuro">
+    <div class="wrap">
+      <span class="ojo">Vista rápida</span>
+      <div class="datos3">
+        <div class="dato rev"><b>26,2 %</b><span>de las exportaciones mundiales de banano fueron ecuatorianas en 2023: Ecuador es el primer exportador del planeta.</span></div>
+        <div class="dato rev"><b>USD 3.480 M</b><span>ingresaron al país en 2023 por el banano, el 15,7 % de las exportaciones no petroleras.</span></div>
+        <div class="dato rev"><b>20,7 %</b><span>de la producción nacional de 2023 salió de El Oro, la tercera provincia bananera del país.</span></div>
+      </div>
+      <div class="guia rev">
+        <h3>Tres preguntas para guiar la lectura</h3>
+        <ol>
+          <li>¿Cómo pasó el banano de ser un producto marginal a convertirse en el motor exportador de Ecuador?</li>
+          <li>¿Qué provincias lo producen y qué papel juega El Oro?</li>
+          <li>¿Qué pasos sigue un racimo desde la plantación hasta el barco, y a quién beneficia?</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="historia" class="bloque crema">
+  <div class="wrap">
+    <span class="ojo">Tema 1 · Historia</span>
+    <h2>De fruta marginal a primer exportador del mundo</h2>
+    <p class="lead">Hasta 1948 Ecuador casi no figuraba en el mercado bananero. En apenas unos años pasó a liderarlo, y desde entonces ese cultivo ha marcado la economía de la Costa.</p>
+
+    <div class="cols" style="margin-top:2.5rem">
+      <div class="rev">
+        <p>Según un trabajo de grado de la Universidad del Azuay, el impulso inicial vino de varios factores a la vez: desde 1930 la provincia de El Oro ya exportaba banano en racimos y, a partir de 1948, comenzó lo que se conoce como el «boom bananero». Los gobiernos de la época, con Galo Plaza Lasso en la presidencia y Clemente Yerovi como figura clave en el fomento, promovieron la expansión de las siembras.</p>
+        <p>También ayudó lo que pasaba fuera: los huracanes y el mal de Panamá golpearon las plantaciones de Centroamérica, y Ecuador aprovechó ese hueco. Entre 1950 y 1965 llegó a representar la cuarta parte del volumen que se vendía en el mundo.</p>
+      </div>
+      <figure class="rev">
+        <img src="images/cultivo.jpg" width="1600" height="1200" loading="lazy" alt="Hilera de plantas de banano con hojas anchas y verdes sobre un talud de pasto, bajo un cielo nublado, en una finca del Ecuador">
+        <figcaption>Plantación de banano en Ecuador. Foto de Philippe Lavoie, 2006, dominio público (Wikimedia Commons).</figcaption>
+      </figure>
+    </div>
+
+    <ol class="linea">
+      <li class="rev"><div class="año">1903</div><p>Se construyen el primer muelle metálico de Puerto Bolívar y el tramo de ferrocarril Puerto Bolívar–Machala, base de la salida de productos de El Oro.</p></li>
+      <li class="rev"><div class="año">1930</div><p>La provincia de El Oro empieza a producir y exportar banano, al principio en racimos sueltos.</p></li>
+      <li class="rev"><div class="año">1948</div><p>Arranca el «boom bananero». Ecuador ocupaba el puesto 27 entre los exportadores, según lo que contó Galo Plaza.</p></li>
+      <li class="rev"><div class="año">1951</div><p>Ecuador se convierte en el primer exportador mundial de banano. Al terminar el gobierno de Plaza, en 1952, los embarques pasaron de 3,8 a 16,7 millones de racimos.</p></li>
+      <li class="rev"><div class="año">1962</div><p>En El Oro el banano empieza a empacarse en cajas de cartón y se inaugura el muelle de espigón de Puerto Bolívar.</p></li>
+      <li class="rev"><div class="año">1966</div><p>Hasta este año la variedad cultivada era la Gros Michel, con unas 163.772 hectáreas registradas en plena producción a lo largo de la Costa.</p></li>
+      <li class="rev"><div class="año">1987–1991</div><p>Las exportaciones saltan de 1,38 a 2,65 millones de toneladas, un récord para la época.</p></li>
+      <li class="rev"><div class="año">2023–2024</div><p>Se exportan 6,19 millones de toneladas en 2023 y unos 6,5 millones en 2024, por más de USD 3.800 millones.</p></li>
+    </ol>
+
+    <div class="cifras">
+      <div class="cifra rev"><b>+421 %</b><span>crecimiento de los embarques entre 1948 y 1952 (3,8 a 16,7 millones de racimos)</span></div>
+      <div class="cifra rev"><b>1/4</b><span>del volumen mundial comercializado entre 1950 y 1965</span></div>
+      <div class="cifra rev"><b>6,19 M t</b><span>exportadas en 2023, por un valor de USD 3.480 millones</span></div>
+      <div class="cifra rev"><b>6.º</b><span>lugar de Ecuador entre los países productores del mundo (4,5 % de la producción)</span></div>
+    </div>
+
+    <div class="cols inv">
+      <figure class="rev">
+        <img src="images/gros-michel.jpg" width="960" height="720" loading="lazy" alt="Racimos de bananos Gros Michel, de cáscara amarilla y ligeramente manchada, sobre un mantel de cuadros en un mercado">
+        <figcaption>Bananos Gros Michel, la variedad que dominó el auge. <strong>La foto no es de Ecuador</strong>; es una imagen ilustrativa de Zwifree, 2018, CC BY 4.0 (Wikimedia Commons).</figcaption>
+      </figure>
+      <div class="rev">
+        <h3>El cambio de variedad</h3>
+        <p>En la época del auge se exportaba el Gros Michel, un banano de sabor intenso al que llamaban «de seda». Hoy el que más se comercia en el mundo es el Cavendish, que según la FAO representa casi la mitad de la producción mundial. Cambió la variedad, pero no el liderazgo ecuatoriano.</p>
+        <p class="nota"><strong>Dato para recordar:</strong> la cuota actual de Ecuador (26,2 % de las exportaciones mundiales en 2023) es muy parecida a la que tuvo en su primera época de oro.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proceso" class="bloque arena">
+  <div class="wrap">
+    <span class="ojo">Tema 2 · Provincias y proceso</span>
+    <h2>Dónde se produce y cómo llega al barco</h2>
+    <p class="lead">El banano se cultiva en 17 provincias, pero seis de ellas concentran el 98,8 % de lo que se produce. Tres mandan: Los Ríos, Guayas y El Oro.</p>
+
+    <div class="grafico" id="grafico" role="img" aria-label="Gráfico de barras: producción de banano por provincia en 2023, en miles de toneladas. Los Ríos 3.050, Guayas 2.277, El Oro 1.484, Cotopaxi 107, Cañar 94, Santa Elena 60, otras provincias 88.">
+      <h3>Producción de banano por provincia, 2023 (miles de toneladas)</h3>
+      <div class="barra"><span>Los Ríos</span><div class="pista"><div class="rel" style="--w:100%">3.050</div></div></div>
+      <div class="barra"><span>Guayas</span><div class="pista"><div class="rel" style="--w:74.7%">2.277</div></div></div>
+      <div class="barra oro"><span class="n">El Oro ★</span><div class="pista"><div class="rel" style="--w:48.7%">1.484</div></div></div>
+      <div class="barra"><span>Cotopaxi</span><div class="pista"><div class="rel" style="--w:3.5%"></div></div></div>
+      <div class="barra"><span>Cañar</span><div class="pista"><div class="rel" style="--w:3.1%"></div></div></div>
+      <div class="barra"><span>Santa Elena</span><div class="pista"><div class="rel" style="--w:2%"></div></div></div>
+      <div class="barra"><span>Otras (11)</span><div class="pista"><div class="rel" style="--w:2.9%"></div></div></div>
+      <p class="pie-graf">Cotopaxi 107, Cañar 94, Santa Elena 60 y otras provincias 88 mil toneladas. Total nacional: 7.160 mil toneladas. Fuente: MAG-SIPA, boletín situacional 2023 (datos ESPAC-INEC).</p>
+    </div>
+
+    <div class="tabla-wrap">
+      <table>
+        <caption style="text-align:left;font-weight:600;padding-bottom:.5rem">Banano fresco por provincia, 2023</caption>
+        <thead><tr><th>Provincia</th><th class="num">Superficie cosechada (ha)</th><th class="num">Producción (t)</th><th class="num">Rendimiento (t/ha)</th><th class="num">% de la producción</th></tr></thead>
+        <tbody>
+          <tr><td>Los Ríos</td><td class="num">66.120</td><td class="num">3.049.723</td><td class="num">46,12</td><td class="num">42,6 %</td></tr>
+          <tr><td>Guayas</td><td class="num">54.378</td><td class="num">2.277.289</td><td class="num">41,88</td><td class="num">31,8 %</td></tr>
+          <tr class="eo"><td>El Oro ★</td><td class="num">35.421</td><td class="num">1.484.179</td><td class="num">41,90</td><td class="num">20,7 %</td></tr>
+          <tr><td>Resto del país</td><td class="num">19.262</td><td class="num">348.625</td><td class="num">—</td><td class="num">4,9 %</td></tr>
+          <tr><th scope="row" style="background:var(--carbon)">Nacional</th><th class="num" style="background:var(--carbon)">175.181</th><th class="num" style="background:var(--carbon)">7.159.816</th><th class="num" style="background:var(--carbon)">40,87</th><th class="num" style="background:var(--carbon)">100 %</th></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:3rem">Por qué El Oro es clave</h3>
+    <div class="eloro">
+      <div class="rev"><b>3.294</b>unidades productivas estimadas, la mayor cantidad del país (cerca de una de cada cuatro). Es una provincia de muchos productores medianos y pequeños.</div>
+      <div class="rev"><b>Puerto Bolívar</b>es el puerto de embarque de la provincia, ubicado en Machala; funciona desde hace más de un siglo como salida de sus productos.</div>
+      <div class="rev"><b>3.er lugar</b>en producción nacional, con 1,48 millones de toneladas y un rendimiento de 41,9 t/ha, por encima del promedio del país.</div>
+    </div>
+
+    <div class="cols" style="margin:2.5rem 0">
+      <figure class="rev">
+        <img src="images/machala.jpg" width="1600" height="1073" loading="lazy" alt="Vista aérea de Machala, con la mancha urbana gris rodeada de camaroneras, manglares y el estero">
+        <figcaption>Vista aérea de Machala, capital de El Oro, junto al estuario donde está Puerto Bolívar. Foto de WMrapids, 2025, CC0 (Wikimedia Commons).</figcaption>
+      </figure>
+      <figure class="rev">
+        <img src="images/muelle.jpg" width="800" height="537" loading="lazy" alt="Edificio con techo a dos aguas montado sobre pilotes en un muelle de Puerto Bolívar, junto al agua tranquila al atardecer">
+        <figcaption>Muelle de Puerto Bolívar, Machala (2004). Es una imagen del malecón y del muelle turístico, no de la zona de carga. Foto de Diego Tirira, CC BY-SA 2.0 (Wikimedia Commons).</figcaption>
+      </figure>
+    </div>
+
+    <h3 style="margin-top:3rem">De la plantación al puerto en ocho pasos</h3>
+    <p class="lead" style="font-size:1.05rem">Los detalles cambian de una finca a otra, pero el recorrido general es el mismo.</p>
+    <ol class="pasos">
+      <li class="rev"><h3>Cultivo y cuidado</h3><p>La planta crece en suelos húmedos de la Costa. Se riega, se fertiliza y se controlan plagas y enfermedades durante todo el año.</p></li>
+      <li class="rev"><h3>Protección del racimo</h3><p>Cuando el racimo aparece se cubre con una funda para proteger la fruta de golpes, insectos y rozaduras.</p></li>
+      <li class="rev"><h3>Cosecha</h3><p>Los trabajadores cortan el racimo verde, antes de madurar, y lo cargan con cuidado para no maltratar la fruta.</p></li>
+      <li class="rev"><h3>Traslado a la empacadora</h3><p>El racimo viaja por el campo hasta la planta de empaque, normalmente colgado de un cable aéreo o en carretas.</p></li>
+      <li class="rev"><h3>Lavado y selección</h3><p>Se separan las manos del racimo, se lavan en tinas y se descartan las frutas con defectos o que no alcanzan el tamaño pedido.</p></li>
+      <li class="rev"><h3>Empaque</h3><p>La fruta se pesa y se acomoda en cajas de cartón. La caja de exportación pesa 40 libras, unos 18 kilos.</p></li>
+      <li class="rev"><h3>Transporte al puerto</h3><p>Los camiones llevan las cajas hasta Guayaquil o Puerto Bolívar, los puertos desde donde sale casi todo el banano.</p></li>
+      <li class="rev"><h3>Embarque</h3><p>Se carga en contenedores refrigerados que mantienen el banano verde durante el viaje en barco hacia el mercado de destino.</p></li>
+    </ol>
+
+    <figure class="rev" style="max-width:760px;margin:2rem auto 0">
+      <img src="images/empaque.jpg" width="1600" height="1066" loading="lazy" alt="Mujeres con gorros y delantales lavan y seleccionan bananos Cavendish en una tina de agua dentro de una empacadora">
+      <figcaption>Lavado y selección de banano Cavendish en una plantación del Ecuador. Foto de David Brossard, 2015, CC BY-SA 2.0 (Wikimedia Commons).</figcaption>
+    </figure>
+
+    <h3 style="margin-top:3.5rem">Por qué importa: economía y sociedad</h3>
+    <div class="cifras">
+      <div class="cifra rev"><b>15,7 %</b><span>de las exportaciones no petroleras de 2023 fue banano</span></div>
+      <div class="cifra rev"><b>25,4 %</b><span>del valor agregado bruto agropecuario lo aportan banano y plátano</span></div>
+      <div class="cifra rev"><b>126.821</b><span>personas participaron en el proceso productivo del cultivo en 2023</span></div>
+      <div class="cifra rev"><b>86,4 %</b><span>de la producción nacional se destina a la exportación</span></div>
+    </div>
+    <p>Los principales compradores en 2023 fueron la Unión Europea (28,3 % de las divisas), Rusia (21,4 %), Estados Unidos (10,7 %), Turquía (4,9 %) y China (4,2 %). Esa diversidad de mercados ayuda a que el sector no dependa de un solo cliente, aunque también lo expone a los problemas de cada región.</p>
+    <p>En lo social, el banano da empleo directo en el campo, en las empacadoras y en el transporte, y mantiene en marcha a pequeños y medianos productores, especialmente en El Oro. A cambio, enfrenta retos: plagas como el moko, el clima extremo, los costos de producción y la logística de los puertos.</p>
+  </div>
+</section>
+
+<section id="explora" class="bloque oscuro">
+  <div class="wrap">
+    <span class="ojo">Explora</span>
+    <h2>Ubica El Oro, descubre datos y ponte a prueba</h2>
+
+    <h3>Mapa: Puerto Bolívar y Machala</h3>
+    <div class="mapa">
+      <iframe title="Mapa de OpenStreetMap con Machala y Puerto Bolívar, provincia de El Oro" loading="lazy"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=-80.06%2C-3.34%2C-79.88%2C-3.20&amp;layer=mapnik&amp;marker=-3.2625%2C-79.9985"></iframe>
+    </div>
+    <p class="mapa-pie">El marcador señala la zona de Puerto Bolívar. <a href="https://www.openstreetmap.org/?mlat=-3.2625&amp;mlon=-79.9985#map=12/-3.2625/-79.9985" target="_blank" rel="noopener">Ver mapa más grande en OpenStreetMap</a> · © colaboradores de OpenStreetMap.</p>
+
+    <h3 style="margin-top:3rem">Datos curiosos</h3>
+    <div class="curiosos">
+      <div class="curioso rev"><b>+1.000</b><p>variedades de banano existen en el mundo, según la FAO. La más comerciada es la Cavendish.</p></div>
+      <div class="curioso rev"><b>≈ 20 millones</b><p>de toneladas de banano se comercian cada año en el mundo, según la FAO. Ecuador aporta más de una cuarta parte.</p></div>
+      <div class="curioso rev"><b>40,87 t/ha</b><p>de rendimiento nacional en 2023. Los Ríos llegó a 46,12; Colombia ronda 24 y Costa Rica 54, según el boletín del MAG.</p></div>
+      <div class="curioso rev"><b>USD 19,50</b><p>costó en promedio en 2023 la caja de 40 libras en el mercado de Los Ángeles (EE. UU.), un 6,7 % menos que el año anterior.</p></div>
+      <div class="curioso rev"><b>364 M</b><p>de cajas exportó Ecuador en 2024, según la Asociación de Exportadores de Banano (AEBE).</p></div>
+      <div class="curioso rev"><b>Etiquetas</b><p>Las cajas y los racimos llevan marcas; esta es una vieja etiqueta «Bonita Bananas — Ecuador» pegada en una puerta en Alemania.</p></div>
+    </div>
+    <figure class="rev" style="max-width:520px;margin:-1rem 0 3rem">
+      <img src="images/etiqueta.jpg" width="1600" height="1071" loading="lazy" alt="Dos etiquetas circulares viejas de bananos de la marca Bonita, con la palabra Ecuador, pegadas sobre una superficie gris">
+      <figcaption>Etiquetas «Bonita» de bananos de Ecuador. <strong>La foto fue tomada en Alemania</strong>, no en Ecuador. Foto de Radler22, 2013, CC BY-SA 4.0 (Wikimedia Commons).</figcaption>
+    </figure>
+
+    <div class="quiz" id="quiz" aria-live="polite">
+      <h3>Cuestionario: ¿cuánto aprendiste?</h3>
+      <div id="q-caja"></div>
+    </div>
+  </div>
+</section>
+
+<section id="fuentes" class="bloque crema fuentes">
+  <div class="wrap">
+    <span class="ojo">Fuentes</span>
+    <h2>De dónde sale la información</h2>
+    <p class="lead">Todas las cifras de este sitio vienen de los documentos de esta lista, que se abrieron y leyeron. Los textos están redactados con palabras propias. Fecha de consulta: 18 de diciembre de 2026.</p>
+    <ol>
+      <li>Ministerio de Agricultura y Ganadería (MAG), Coordinación General de Información Nacional Agropecuaria. <em>Boletín situacional del banano 2023</em> (cifras actualizadas a junio de 2024). <a href="https://sipa.agricultura.gob.ec/boletines/situacionales/2023/boletin_situacional_banano_2023.pdf" target="_blank" rel="noopener">sipa.agricultura.gob.ec</a></li>
+      <li>Palomeque Jaramillo, J. M. (2015). <em>Propuesta de una ruta ecológica bananera en la provincia de El Oro, en base a la historia regional</em>. Trabajo de graduación de maestría, Universidad del Azuay. <a href="https://dspace.uazuay.edu.ec/bitstream/datos/5136/1/11567.pdf" target="_blank" rel="noopener">dspace.uazuay.edu.ec</a></li>
+      <li>González, P. (12 de febrero de 2025). El cacao se coronó en 2024 como el tercer producto no petrolero de exportación (cifras del Banco Central del Ecuador). <em>Primicias</em>. <a href="https://primicias.ec/economia/cacao-tercer-producto-exportaciones-ecuador-camaron-banano-89642" target="_blank" rel="noopener">primicias.ec</a></li>
+      <li>Redacción Expreso (26 de enero de 2025). Sector bananero creció 1,42 % en 2024, pese a desafíos climáticos y logísticos (datos de la AEBE). <em>Diario Expreso</em>. <a href="https://www.expreso.ec/actualidad/economia/sector-bananero-crecio-1-42-2024-pese-desafios-climaticos-logisticos-229298.html" target="_blank" rel="noopener">expreso.ec</a></li>
+      <li>Organización de las Naciones Unidas para la Alimentación y la Agricultura (FAO). <em>Bananas: Commodity in focus</em>. Mercados y comercio, página consultada en 2026. <a href="https://www.fao.org/markets-and-trade/commodities/bananas/" target="_blank" rel="noopener">fao.org</a></li>
+    </ol>
+
+    <div class="aclara">
+      <h3>Aclaraciones sobre las cifras</h3>
+      <ul>
+        <li><strong>Volumen de 2024:</strong> el Banco Central, citado por Primicias, reporta 6,5 millones de toneladas exportadas (−2,7 % en volumen frente a 2023, +1,8 % en valor). La AEBE, en cambio, informa un aumento de 1,42 % en cajas (364,16 millones). Son instituciones y unidades distintas (toneladas y dólares frente a cajas) y no pude conciliarlas con certeza, así que se muestran ambas. Para las cifras de 2023 se usa el boletín oficial del MAG.</li>
+        <li><strong>Producción y exportación de 2023:</strong> el MAG registra 7,16 millones de toneladas producidas y 6,19 millones exportadas (86,4 %), por eso el porcentaje exportado no suma el total.</li>
+        <li><strong>Banano y plátano:</strong> el 25,4 % del valor agregado agropecuario corresponde a ambos cultivos juntos, mientras que las demás cifras del boletín se refieren al banano.</li>
+        <li><strong>Posición de Ecuador en 1948:</strong> el texto de la tesis cita una declaración de Galo Plaza que dice puesto 27 (referencia a Larrea, 1987). Un resumen de búsqueda que revisé decía 17. Se usa 27 por ser lo que aparece en el documento abierto. Es una cita de segunda mano.</li>
+        <li><strong>Unidades productivas de El Oro (3.294):</strong> el MAG advierte que son una estimación referencial, no un valor oficial.</li>
+        <li><strong>Coordenadas del marcador del mapa:</strong> son aproximadas y señalan la zona de Puerto Bolívar, no un punto exacto del muelle de carga.</li>
+      </ul>
+    </div>
+
+    <h3>Créditos de las imágenes</h3>
+    <div class="tabla-wrap">
+      <table class="cred">
+        <thead><tr><th>Imagen</th><th>Autor</th><th>Licencia</th><th>Archivo en Wikimedia Commons</th></tr></thead>
+        <tbody>
+          <tr><td>Plantación (portada)</td><td>Dave Lonsdale, 2011</td><td>CC BY 2.0</td><td><a href="https://commons.wikimedia.org/wiki/File:Banana_plantation,_Ecuador.jpg" target="_blank" rel="noopener">Banana plantation, Ecuador.jpg</a></td></tr>
+          <tr><td>Cultivo de banano</td><td>Philippe Lavoie, 2006</td><td>Dominio público</td><td><a href="https://commons.wikimedia.org/wiki/File:Culture_de_bananes.JPG" target="_blank" rel="noopener">Culture de bananes.JPG</a></td></tr>
+          <tr><td>Bananos Gros Michel (no es de Ecuador)</td><td>Zwifree, 2018</td><td>CC BY 4.0</td><td><a href="https://commons.wikimedia.org/wiki/File:Approximately_30_Gros_Michel_Bananas.jpg" target="_blank" rel="noopener">Approximately 30 Gros Michel Bananas.jpg</a></td></tr>
+          <tr><td>Vista aérea de Machala</td><td>WMrapids, 2025</td><td>CC0</td><td><a href="https://commons.wikimedia.org/wiki/File:Aerial_image_of_Machala,_Ecuador.jpg" target="_blank" rel="noopener">Aerial image of Machala, Ecuador.jpg</a></td></tr>
+          <tr><td>Muelle de Puerto Bolívar</td><td>Diego Tirira, 2004</td><td>CC BY-SA 2.0</td><td><a href="https://commons.wikimedia.org/wiki/File:O_Puerto_Bolivar_0401_001_(16673886103).jpg" target="_blank" rel="noopener">O Puerto Bolivar 0401 001.jpg</a></td></tr>
+          <tr><td>Lavado y selección</td><td>David Brossard, 2015</td><td>CC BY-SA 2.0</td><td><a href="https://commons.wikimedia.org/wiki/File:Banana_Processing.jpg" target="_blank" rel="noopener">Banana Processing.jpg</a></td></tr>
+          <tr><td>Etiquetas «Bonita» (tomada en Alemania)</td><td>Radler22, 2013</td><td>CC BY-SA 4.0</td><td><a href="https://commons.wikimedia.org/wiki/File:IGP6476,_alte_Bananenaufkleber_(labels)_%27BONITA%27_Equador,_auf_eine_T%C3%BCr_gepappt.jpg" target="_blank" rel="noopener">IGP6476, alte Bananenaufkleber…jpg</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:.9rem;color:var(--suave);margin-top:1rem">Las fotos se redujeron de tamaño y se comprimieron; no se modificó su contenido.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>Unidad Educativa «Carmen Mora de Encalada»</b><br>
+    Pasaje, El Oro, Ecuador · Año lectivo 2026–2027
+  </div>
+</footer>
+
+<script>
+(function(){
+  var burger=document.getElementById('burger'), menu=document.getElementById('menu');
+  function cerrar(){menu.classList.remove('abierto');burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label','Abrir menú')}
+  burger.addEventListener('click',function(){
+    var a=menu.classList.toggle('abierto');
+    burger.setAttribute('aria-expanded',a?'true':'false');
+    burger.setAttribute('aria-label',a?'Cerrar menú':'Abrir menú');
+  });
+  menu.querySelectorAll('a').forEach(function(l){l.addEventListener('click',cerrar)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrar()});
+
+  // enlace activo
+  var enl=[].slice.call(menu.querySelectorAll('a'));
+  var secs=enl.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function activo(){
+    var y=window.scrollY+120, idx=0;
+    secs.forEach(function(s,i){if(s.offsetTop<=y)idx=i});
+    if(window.innerHeight+window.scrollY>=document.body.scrollHeight-4)idx=secs.length-1;
+    enl.forEach(function(a,i){a.classList.toggle('activo',i===idx);if(i===idx)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+  }
+  window.addEventListener('scroll',activo,{passive:true});activo();
+
+  // animaciones de entrada
+  var rev=[].slice.call(document.querySelectorAll('.rev'));
+  var graf=document.getElementById('grafico');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add(e.target===graf?'vis':'in');io.unobserve(e.target)}})},{threshold:.15});
+    rev.forEach(function(r){io.observe(r)});io.observe(graf);
+  }else{rev.forEach(function(r){r.classList.add('in')});graf.classList.add('vis')}
+
+  // cuestionario
+  var P=[
+    {q:'¿Qué provincia produjo más banano en 2023?',o:['El Oro','Guayas','Los Ríos','Cotopaxi'],c:2,f:'Los Ríos produjo 3,05 millones de toneladas, el 42,6 % del total. El Oro fue tercera.'},
+    {q:'¿Qué porcentaje de las exportaciones mundiales de banano aportó Ecuador en 2023?',o:['Alrededor del 5 %','Alrededor del 26 %','Alrededor del 50 %','Alrededor del 75 %'],c:1,f:'Según el MAG, la participación fue de 26,2 %, lo que nos mantiene como primer exportador.'},
+    {q:'¿En qué año Ecuador se convirtió en el primer exportador mundial de banano, según la cita de Galo Plaza?',o:['1903','1930','1951','1987'],c:2,f:'En 1948 ocupaba el puesto 27 y en 1951 ya era el primero.'},
+    {q:'¿Qué variedad de banano se producía hasta 1966?',o:['Cavendish','Gros Michel','Orito','Plátano verde'],c:1,f:'Hasta 1966 se cultivó el Gros Michel. Hoy la variedad más comerciada es la Cavendish.'},
+    {q:'¿Cómo se llama el puerto de embarque de la provincia de El Oro?',o:['Puerto López','Esmeraldas','Manta','Puerto Bolívar'],c:3,f:'Puerto Bolívar, en Machala, es la salida marítima de El Oro desde hace más de un siglo.'}
+  ];
+  var i=0,pts=0,caja=document.getElementById('q-caja');
+  function pinta(){
+    if(i>=P.length){
+      var msg=pts===5?'¡Perfecto! Eres experto en banano.':pts>=3?'¡Muy bien! Repasa la sección donde fallaste.':'Vuelve a leer las secciones de Historia y Proceso e inténtalo otra vez.';
+      caja.innerHTML='<div class="q-fin"><b>'+pts+' / 5</b><p>'+msg+'</p><button class="q-sig" id="q-rep" type="button">Intentar de nuevo</button></div>';
+      document.getElementById('q-rep').onclick=function(){i=0;pts=0;pinta()};return;
+    }
+    var p=P[i],h='<span class="q-prog">Pregunta '+(i+1)+' de '+P.length+' · Puntaje: '+pts+'</span><p class="q-preg">'+p.q+'</p>';
+    p.o.forEach(function(t,k){h+='<button type="button" class="q-op" data-k="'+k+'">'+t+'</button>'});
+    h+='<p class="q-fb" id="q-fb"></p><button type="button" class="q-sig" id="q-sig" hidden>'+(i===P.length-1?'Ver resultado':'Siguiente')+'</button>';
+    caja.innerHTML=h;
+    caja.querySelectorAll('.q-op').forEach(function(b){b.onclick=function(){
+      var k=+b.dataset.k,ok=k===p.c;if(ok)pts++;
+      caja.querySelectorAll('.q-op').forEach(function(x,j){x.disabled=true;if(j===p.c)x.classList.add('ok')});
+      if(!ok)b.classList.add('mal');
+      var fb=document.getElementById('q-fb');fb.className='q-fb '+(ok?'ok':'mal');fb.textContent=(ok?'¡Correcto! ':'No es esa. ')+p.f;
+      var s=document.getElementById('q-sig');s.hidden=false;s.focus();s.onclick=function(){i++;pinta()};
+    }});
+  }
+  pinta();
+})();
+</script>
+</body>
+</html>
